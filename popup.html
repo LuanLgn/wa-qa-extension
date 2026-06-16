@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>QA WhatsApp Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/lucide.min.js"></script>
+</head>
+<body>
+  <header>
+    <i data-lucide="bot"></i>
+    <h1>QA WhatsApp Pro</h1>
+  </header>
+  
+  <div class="tabs">
+    <div class="tab active" data-tab="config">
+      <i data-lucide="settings"></i>
+      <span>Config</span>
+    </div>
+    <div class="tab" data-tab="flows">
+      <i data-lucide="git-branch"></i>
+      <span>Fluxos</span>
+    </div>
+    <div class="tab" data-tab="logs">
+      <i data-lucide="activity"></i>
+      <span>Logs</span>
+    </div>
+  </div>
+
+  <div class="content-container">
+    <!-- Config Tab -->
+    <div id="config" class="content active">
+      <div class="card">
+        <label for="webhookUrl">Webhook URL:</label>
+        <input type="text" id="webhookUrl" placeholder="https://webhook.site/...">
+        
+        <label for="targetNumber">Número Alvo (Padrão):</label>
+        <input type="text" id="targetNumber" placeholder="5511999999999">
+        
+        <button id="saveConfig" class="primary">
+          <i data-lucide="save"></i>
+          Salvar Configurações
+        </button>
+      </div>
+    </div>
+
+    <!-- Flows Tab -->
+    <div id="flows" class="content">
+      <!-- Flow List View -->
+      <div id="flowListView">
+        <div class="section-header">
+          <h3>Seus Fluxos</h3>
+          <button id="btnCreateFlow" class="primary-small">
+            <i data-lucide="plus"></i> Novo Fluxo
+          </button>
+        </div>
+        <div id="flowList" class="list-container">
+          <!-- List of Flows -->
+        </div>
+      </div>
+
+      <!-- Flow Editor View (Hidden by default) -->
+      <div id="flowEditorView" style="display: none;">
+        <div class="section-header">
+          <button id="btnBackToList" class="secondary-small">
+            <i data-lucide="arrow-left"></i> Voltar
+          </button>
+          <h3 id="editingFlowTitle">Editar Fluxo</h3>
+        </div>
+        
+        <div class="card">
+          <label>Nome do Fluxo:</label>
+          <input type="text" id="editFlowName" placeholder="Ex: Cadastro de Usuário">
+          
+          <div class="section-header" style="margin-top: 10px;">
+            <h4>Passos do Fluxo</h4>
+            <button id="btnAddStep" class="primary-small">
+              <i data-lucide="plus"></i> Add Passo
+            </button>
+          </div>
+          
+          <div id="stepList" class="list-container steps">
+            <!-- List of Steps in current Flow -->
+          </div>
+
+          <button id="btnSaveFlow" class="primary" style="margin-top: 15px;">
+            <i data-lucide="check"></i> Salvar Fluxo
+          </button>
+        </div>
+      </div>
+
+      <!-- Step Editor Modal/Overlay (Hidden) -->
+      <div id="stepModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <h4>Configurar Passo</h4>
+          
+          <label>Título do Passo:</label>
+          <input type="text" id="stepTitle" placeholder="Ex: Enviar Nome">
+          
+          <label>Mensagem:</label>
+          <textarea id="stepText" rows="3" placeholder="Mensagem... {data}"></textarea>
+          
+          <label>Gerar Dado:</label>
+          <select id="stepDataType">
+            <option value="none">Nenhum</option>
+            <option value="name">Nome</option>
+            <option value="email">Email</option>
+            <option value="phone">Telefone</option>
+            <option value="address">Endereço</option>
+          </select>
+          
+          <label>Aguardar:</label>
+          <select id="stepCondition">
+            <option value="none">Nada (Enviar Próximo)</option>
+            <option value="reply">Resposta do Usuário</option>
+          </select>
+
+          <div class="modal-actions">
+            <button id="btnCancelStep" class="secondary">Cancelar</button>
+            <button id="btnConfirmStep" class="primary">Confirmar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logs Tab -->
+    <div id="logs" class="content">
+      <div id="logArea" class="log-area"></div>
+      <button id="clearLogs" class="secondary">
+        <i data-lucide="trash-2"></i> Limpar Logs
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
